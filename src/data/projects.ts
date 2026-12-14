@@ -28,10 +28,10 @@ export const site = {
       },
       {
         title: "NASA",
-        text: "I wrote software that helped aeronautics researchers run experiments and make new discoveries.",
+        text: "I wrote software that helped aeronautics researchers make new discoveries on magnetic bearing rigs.",
       },
       {
-        title: "Softball assistant coach",
+        title: "Softball coach",
         text: "I built tools to help my daughter's coaching staff manage game day substitutions and scout upcoming opponents.",
       },
       {
@@ -68,7 +68,7 @@ export const projects = [
     url: "https://lineuphelper.com/",
     headline: "Getting more girls into the game.",
     intro: "A lineup and substitution tool for fastpitch coaches who want to give more players time on the field.",
-    story: "I built Lineup Helper while coaching my daughter’s softball team. The coaching staff wanted to get more girls into the game. A substitution that looked simple could affect our options later, and keeping the fastpitch rules straight took attention away from the players.",
+    story: "On my daughter’s coaching staff, we were always thinking: who can we get into the game this inning? A substitution now could change our options later. I built Lineup Helper so we could spend less time working that out in the dugout.",
     approach: "With Lineup Helper, we can start with the players available that day, build the batting order and defense, and check our substitutions against the rules. If you’d like to try it, load a sample roster and put together a starting lineup.",
     cover: "/images/pitcher.webp",
     image: "/images/live-game.webp",
