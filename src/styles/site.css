@@ -70,7 +70,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 .shell { max-width: 108rem; padding-inline: var(--gutter); margin-inline: auto; }
 .skip-link { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .6rem 1.1rem; background: white; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
-.site-header, nav, .intro-row, .stack-bottom, .footline, .next {
+.site-header, nav, .stack-bottom, .footline, .next {
   display: flex; justify-content: space-between; align-items: center;
 }
 .site-header { min-height: 5.25rem; }
@@ -80,7 +80,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 nav { gap: clamp(.7rem, 2.6vw, 2.5rem); font-size: .95rem; font-weight: 600; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .contact-link, .button, .story-link {
-  display: inline-flex; justify-content: center; align-items: center; border-radius: 999px;
+  display: inline-flex; justify-content: center; align-items: center; border-radius: .375rem;
   font-weight: 600; white-space: nowrap;
 }
 .contact-link { border: 1px solid var(--line); padding: .35rem 1.15rem; }
@@ -113,7 +113,7 @@ button:focus-visible .roll > span {
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
-.intro-row { gap: 2rem; align-items: flex-end; padding-block: clamp(2rem, 4vw, 4rem); }
+.intro { padding-block: clamp(2rem, 4vw, 4rem); }
 .lead { font-size: clamp(1.2rem, 1.65vw, 1.75rem); line-height: 1.35; max-width: 36ch; letter-spacing: -.015em; }
 .work { padding-top: .1rem; }
 .section-label { padding-block: 1rem; border-top: 1px solid var(--line); }
@@ -123,11 +123,10 @@ button:focus-visible .roll > span {
 .card-image { object-fit: cover; object-position: center 42%; transition: transform 1.2s var(--ease-out-expo); }
 .stack-inner:hover .card-image { transform: scale(1.035); }
 .stack-overlay {
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
   padding: clamp(1.3rem, 3.4vw, 3.8rem);
   background: linear-gradient(180deg, rgb(0 0 0 / .13), transparent 35%, rgb(0 0 0 / .71));
 }
-.chip { border-radius: 999px; color: var(--ink); background: var(--paper); padding: .36rem .86rem; font-size: .875rem; font-weight: 600; }
 .stack-bottom { width: 100%; align-items: end; gap: 1.25rem; }
 .stack-bottom h3 { font-size: clamp(2.25rem, 4.1vw, 3.75rem); }
 .stack-bottom p { margin-top: .45rem; font-size: clamp(1.1rem, 1.6vw, 1.65rem); letter-spacing: -.02em; }
@@ -168,7 +167,7 @@ figcaption { color: #54534e; font-size: .95rem; margin-top: .75rem; }
   .site-header { min-height: 4.25rem; }
   .wordmark { font-size: 1.65rem; }
   .contact-link { padding-inline: .7rem; }
-  .intro-row, .stack-bottom { align-items: flex-start; flex-direction: column; gap: 1.25rem; }
+  .stack-bottom { align-items: flex-start; flex-direction: column; gap: 1.25rem; }
   .experience, .story { grid-template-columns: 1fr; }
   .stack-inner { height: clamp(22rem, 105vw, 32rem); }
   .stack-card:first-of-type .card-image { object-position: 58% center; }
