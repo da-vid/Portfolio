@@ -31,7 +31,7 @@ export const site = {
         text: "I wrote software that helped aeronautics researchers run experiments and make new discoveries.",
       },
       {
-        title: "Softball assistant coach",
+        title: "Softball coach",
         text: "I built tools to help my daughter's coaching staff manage game day substitutions and scout upcoming opponents.",
       },
       {
