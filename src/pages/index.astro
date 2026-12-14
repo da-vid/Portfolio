@@ -5,9 +5,8 @@ import Roll from "../components/Roll.astro";
 import { projects, site } from "../data/projects";
 ---
 <Site home title={site.home.pageTitle} description={site.home.description}>
-  <div class="intro-row shell">
+  <div class="intro shell">
     <p class="lead">{site.home.intro}</p>
-    <a class="button" href="#projects"><Roll text={site.home.projectsButton} /></a>
   </div>
   <section id="projects" class="shell work" aria-labelledby="work-title">
     <h2 class="section-label" id="work-title">{site.home.projectsHeading}</h2>

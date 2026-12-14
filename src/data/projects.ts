@@ -15,7 +15,6 @@ export const site = {
     pageTitle: "David Wong — Custom software",
     description: "I build custom software for the people doing the work. Explore Lineup Helper, qList, and my background in enterprise IT and application development.",
     intro: "I build custom software for businesses and professionals. I start with the people doing the work and the tools they wish they had.",
-    projectsButton: "Explore my projects",
     projectsHeading: "Selected projects",
     storyLink: "Read project story",
   },
