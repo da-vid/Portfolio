@@ -16,7 +16,6 @@ import { projects, site } from "../data/projects";
         <a href={sitePath(`/work/${project.slug}/`)} class="stack-inner" aria-label={project.storyLinkLabel}>
           <img class="card-image" src={sitePath(project.cover)} alt="" loading={project === projects[0] ? "eager" : "lazy"} style={`view-transition-name: cover-${project.slug}`} />
           <div class="stack-overlay">
-            <span class="chip">{project.category}</span>
             <div class="stack-bottom">
               <div><h3 class="display">{project.title}</h3><p>{project.headline}</p></div>
               <span class="story-link"><Roll text={site.home.storyLink} /></span>
