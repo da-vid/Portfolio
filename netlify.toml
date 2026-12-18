@@ -1,3 +1,16 @@
 [build]
   command = "npm run build && npm run check"
   publish = "dist"
+
+[[headers]]
+  for = "/recipes/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Access-Control-Allow-Origin = "*"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/recipes/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"

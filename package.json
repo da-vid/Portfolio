@@ -9,7 +9,7 @@
   "scripts": {
     "build": "astro build",
     "preview": "astro preview",
-    "check": "node scripts/check-homepage.ts",
+    "check": "node scripts/check-homepage.ts && node scripts/check-recipes.ts",
     "dev": "astro dev"
   },
   "dependencies": {
