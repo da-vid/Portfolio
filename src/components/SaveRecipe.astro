@@ -1,0 +1,15 @@
+---
+interface Props { id?: string; title?: string; label?: boolean }
+const { id, title, label } = Astro.props;
+---
+<button type="button" class:list={["save", { labeled: label }]} data-save={id}
+    id={!id ? "saved" : undefined} aria-label={id ? `Save ${title} recipe` : "Saved recipes"}
+    aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="none" aria-hidden="true">
+    <path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5Z"/>
+  </svg>
+  {label && <span>{id ? "Save" : "Saved"}</span>}
+</button>
+<script>
+  import "../scripts/bookmarks";
+</script>

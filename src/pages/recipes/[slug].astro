@@ -1,0 +1,67 @@
+---
+import Site from "../../layouts/Site.astro";
+import SaveRecipe from "../../components/SaveRecipe.astro";
+import { entries, displayAmount, type Entry } from "../../lib/cookbook";
+import { sitePath } from "../../lib/site-path";
+import "../../styles/recipes.css";
+
+export function getStaticPaths() {
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const { title, id, category, author, meta, ingredients, steps, notes, equipment, source, url } = entry;
+---
+<Site title={`${title} — David Wong`} description={[`${title} from David Wong’s Recipe Box`, ...meta].join(" · ")}>
+  <article class="shell cookbook recipe" data-recipe={id}>
+    <a class="back" href={sitePath("/recipes/")}>← All recipes</a>
+    <header class="recipe-head">
+      <div>
+        <div class="eyebrow">{category}</div>
+        <h1 class="display">{title}</h1>
+        <div class="meta">{[author, ...meta].filter(Boolean).map(text => <span>{text}</span>)}</div>
+      </div>
+      <div class="actions">
+        <SaveRecipe id={id} title={title} label />
+        <button class="button" id="print" type="button" hidden>Print</button>
+      </div>
+    </header>
+    <div class="recipe-body">
+      <aside>
+        <div class="ingredient-head">
+          <h2>Ingredients</h2>
+          <button id="reset" type="button" hidden>Reset checks</button>
+        </div>
+        <ul class="ingredients">
+          {ingredients.map(item => {
+            const [name, ...detail] = displayAmount(item).split(" (");
+            return <li><label><input type="checkbox" /><span><strong>{name}</strong>{detail.length > 0 && ` (${detail.join(" (")}`}</span></label></li>;
+          })}
+        </ul>
+        {equipment.length > 0 && <section><h3>Equipment</h3><p>{equipment.join(", ")}</p></section>}
+      </aside>
+      <section class="directions">
+        <h2>Directions</h2>
+        {steps.map(({ section, body }, index) => (
+          <>
+            {section && section !== steps[index - 1]?.section && <h3>{section}</h3>}
+            <div class="step">
+              <span class="number">{index + 1}</span>
+              <div>{displayAmount(body).split("\n\n").map(paragraph => {
+                const [lead, ...items] = paragraph.split("\n• ");
+                return <><p>{lead}</p>{items.length > 0 && <ul>{items.map(item => <li>{item}</li>)}</ul>}</>;
+              })}</div>
+            </div>
+          </>
+        ))}
+        {notes.length > 0 && <section><h3>Notes</h3>{notes.map(note => <p>{note}</p>)}</section>}
+        {(source || url) && <p class="source">Source · {/^https?:\/\//i.test(url)
+          ? <a href={url} rel="noreferrer">{source || "Original recipe"}</a> : source}</p>}
+      </section>
+    </div>
+    <a href="#main" class="top">Back to top ↑</a>
+  </article>
+</Site>
+<script>
+  import "../../scripts/recipe";
+</script>
