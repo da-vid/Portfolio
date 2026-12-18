@@ -13,7 +13,7 @@ export const site = {
   },
   home: {
     pageTitle: "David Wong — Custom software",
-    description: "I build custom software for the people doing the work. Explore Lineup Helper, qList, and my background in enterprise IT and application development.",
+    description: "I build custom software for the people doing the work. Explore Lineup Helper, qList, The Recipe Box, and my background in enterprise IT and application development.",
     intro: "I build custom software for businesses and professionals. I start with the people doing the work and the tools they wish they had.",
     projectsHeading: "Selected projects",
     storyLink: "Read project story",
@@ -92,6 +92,22 @@ export const projects = [
     imageAlt: "A qList titled Saturday grocery run. Milk, eggs, and brown sugar are checked off. Coffee beans, lemons, rolled oats, and cinnamon sticks are still on the list.",
     caption: "Partway through a Saturday grocery run.",
     tint: "#33492f",
+  },
+  {
+    slug: "the-recipe-box",
+    title: "The Recipe Box",
+    pageTitle: "The Recipe Box — David Wong",
+    storyLinkLabel: "Read the story behind The Recipe Box",
+    openButton: "Hungry? Browse the recipes",
+    url: "/recipes/",
+    headline: "From Google Docs to my glasses.",
+    intro: "An app for my AI glasses that lets me follow a recipe, check ingredients, and start a timer without touching my phone.",
+    story: "I had a folder full of ragtag copied-and-pasted recipes in Google Docs. With the advent of glasses with displays, I wanted my recipes in front of me in real time. So I converted the recipes to Cooklang, a machine-readable format that tells my glasses app which ingredients, quantities, and timers go with each step.",
+    approach: "Take the turkey chili. The recipe calls for four tablespoons of olive oil. How much goes in now? My glasses show me three tablespoons for the onion. I say “Start timer” and get a reminder to check it in five minutes. When the onion is soft and golden, I say “Next step” and there’s the last tablespoon, along with the garlic and spices.",
+    imageAlt: "A hand stirs chopped red onion in a Dutch oven. Step 2 of Shawarma-Spiced Turkey Chili shows three tablespoons of olive oil and 3 minutes 42 seconds left on the onion timer.",
+    caption: "AI-simulated view through my glasses.",
+    cover: "/images/recipe-box-kitchen.webp",
+    tint: "#85361e",
   },
 ] as const;
 

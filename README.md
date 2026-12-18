@@ -29,7 +29,7 @@ Project cover photographs are by [Chris Chow](https://unsplash.com/photos/yfF77e
 
 ## Recipe collection
 
-The indexable library lives at `/recipes/` and each dish has its own static page. The homepage does not link to the collection. The site builds offline from the public content in `src/data/cookbook.json`. The authoring repository owns the Cooklang files and their private provenance.
+The indexable library lives at `/recipes/` and each dish has its own static page. The homepage links to the project story at `/work/the-recipe-box/`, which leads to the collection. The story uses an AI-generated kitchen scene and a simulated display with the text from The Recipe Box v6. The site builds offline from the public content in `src/data/cookbook.json`. The authoring repository owns the Cooklang files and their private provenance.
 
 To update the collection, use the reviewed public archive from the recipes project.
 
@@ -39,4 +39,4 @@ npm run build
 npm run check
 ```
 
-Review the content changes before publishing. The checks verify recipe links, steps, ingredients, and the versioned feed under `/recipes/data/`. The old host serves the same MIRA feed for installed apps. Follow the recipes repository’s migration instructions for that host after verifying the portfolio deployment. Browser bookmarks are local to each origin.
+Review the content changes before publishing. The checks verify recipe links, steps, ingredients, and the versioned feed under `/recipes/data/`. The Recipe Box v6 checks that feed directly on launch. Browser bookmarks are local to each origin.

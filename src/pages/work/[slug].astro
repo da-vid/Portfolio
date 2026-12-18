@@ -2,6 +2,7 @@
 import { sitePath } from "../../lib/site-path";
 import Site from "../../layouts/Site.astro";
 import Roll from "../../components/Roll.astro";
+import GlassesView from "../../components/GlassesView.astro";
 import { projects, site, type Project } from "../../data/projects";
 
 export function getStaticPaths() {
@@ -20,20 +21,29 @@ const { project, next } = Astro.props;
         <a class="back" href={sitePath("/#projects")}>{site.projectPage.allProjects}</a>
         <h1 class="display">{project.title}</h1>
         <p class="lead">{project.intro}</p>
-        <a class="button" href={project.url}><Roll text={project.openButton} /></a>
+        <a class="button" href={project.url.startsWith("/") ? sitePath(project.url) : project.url}><Roll text={project.openButton} /></a>
       </div>
     </header>
-    <div class:list={["case-cover", { "case-cover--pitcher": project.slug === "lineup-helper" }]}>
-      <img src={sitePath(project.cover)} alt="" style={`view-transition-name: cover-${project.slug}`} />
-    </div>
+    {project.slug === "the-recipe-box" ? (
+      <figure>
+        <GlassesView project={project} />
+        <figcaption class="shell">{project.caption}</figcaption>
+      </figure>
+    ) : (
+      <div class:list={["case-cover", { "case-cover--pitcher": project.slug === "lineup-helper" }]}>
+        <img src={sitePath(project.cover)} alt="" style={`view-transition-name: cover-${project.slug}`} />
+      </div>
+    )}
     <div class="shell story">
       <h2>{project.headline}</h2>
       <div><p>{project.story}</p><p>{project.approach}</p></div>
     </div>
-    <figure class="shell product">
-      <div class="product-frame"><img src={sitePath(project.image)} alt={project.imageAlt} loading="lazy" /></div>
-      <figcaption>{project.caption}</figcaption>
-    </figure>
+    {"image" in project && (
+      <figure class="shell product">
+        <div class="product-frame"><img src={sitePath(project.image)} alt={project.imageAlt} loading="lazy" /></div>
+        <figcaption>{project.caption}</figcaption>
+      </figure>
+    )}
     <div class="shell next"><span>{site.projectPage.nextProject}</span><a href={sitePath(`/work/${next.slug}/`)}>{next.title}</a></div>
   </article>
 </Site>
