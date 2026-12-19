@@ -14,11 +14,10 @@
   align-items: center;
 }
 .library-head, .recipe-head, .ingredient-head { justify-content: space-between; gap: 1rem; }
-.library-head { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
-.library-head h1 { font-size: clamp(3rem, 7.5vw, 8rem); letter-spacing: -.055em; }
-.library-head .title-end { white-space: nowrap; }
-.library-head .title-end span { color: var(--signal); }
-.pot { width: 20%; margin-inline: 2%; transform: rotate(3deg); }
+.library-head { padding-bottom: clamp(1rem, 1.8vw, 1.5rem); }
+.library-head h1 { font-size: clamp(2rem, 3.8vw, 3.5rem); letter-spacing: -.045em; }
+.pot { width: clamp(4rem, 8vw, 7rem); transform: rotate(3deg); }
+
 .toolbar, .actions { gap: .85rem; }
 .search, .cookbook select, .cookbook .labeled {
   height: 3.35rem; border-radius: .375rem; border: 1px solid #aaa89f; padding-inline: 1rem;
@@ -105,9 +104,6 @@
   .recipe-head { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 38rem) {
-  .library-head h1 { font-size: 10.5vw; text-wrap: balance; }
-  .pot { width: 32%; flex: none; margin: 0; }
-  .library-head { gap: .3rem; }
   .toolbar { font-size: .93rem; }
   .search, .cookbook .labeled, .cookbook select { padding-inline: .65rem; height: 3rem; }
   .cookbook select { border-right-width: .5rem; }

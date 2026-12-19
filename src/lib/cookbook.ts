@@ -5,10 +5,10 @@ export const categories = [
 ];
 
 function category(id: string) {
-  if (/brownies|cookies|waffles|stromboli/.test(id)) return categories[4];
+  if (/brownies|cookies|waffles|stromboli|swoalts|granola|pudding|scented-cream/.test(id)) return categories[4];
   if (/marinade|esquites|green-beans|broccoli|frozen-peas|pesto|miso-caesar|sweet-potato/.test(id)) return categories[5];
-  if (/chili(?!-mac)|soup|gumbo|bourguignon|goulash/.test(id)) return categories[3];
-  if (/pasta|noodles|lasagna|bolognese|penne|spaghetti|linguine|shells|ravioli|ziti|macaroni|chili-mac/.test(id)) return categories[2];
+  if (/chili(?!-mac)|soup|gumbo|bourguignon|goulash|ramen/.test(id)) return categories[3];
+  if (/pasta|noodles|lasagna|bolognese|ragu|rigatoni|mac-and-cheese|penne|spaghetti|linguine|shells|ravioli|ziti|macaroni|chili-mac/.test(id)) return categories[2];
   return categories[1];
 }
 
